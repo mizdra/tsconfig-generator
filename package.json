@@ -14,7 +14,7 @@
     "gen": "cmk",
     "preview": "vite preview",
     "lint": "run-s -c gen lint:*",
-    "lint:tsc": "tsc -b",
+    "lint:tsc": "tsc",
     "lint:eslint": "eslint .",
     "lint:prettier": "prettier --cache --check ."
   },
