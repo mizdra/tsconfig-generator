@@ -17,7 +17,7 @@ const typeCheckOptions = [
   { id: 'noImplicitReturns', defaultValue: true, label: 'noImplicitReturns' },
   { id: 'noFallthroughCasesInSwitch', defaultValue: true, label: 'noFallthroughCasesInSwitch' },
   { id: 'noUncheckedIndexedAccess', defaultValue: true, label: 'noUncheckedIndexedAccess' },
-  { id: 'allowUnusedLabels', defaultValue: true, label: 'allowUnusedLabels' },
+  { id: 'allowUnusedLabels', defaultValue: false, label: 'allowUnusedLabels' },
   { id: 'allowUnreachableCode', defaultValue: false, label: 'allowUnreachableCode' },
 ] as const;
 
