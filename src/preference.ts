@@ -127,8 +127,8 @@ export function generateTSConfig(preference: TSConfigPreference): string {
   if (preference.noImplicitReturns) result += '    "noImplicitReturns": true,\n';
   if (preference.noFallthroughCasesInSwitch) result += '    "noFallthroughCasesInSwitch": true,\n';
   if (preference.noUncheckedIndexedAccess) result += '    "noUncheckedIndexedAccess": true,\n';
-  if (preference.allowUnusedLabels) result += '    "allowUnusedLabels": true,\n';
-  if (preference.allowUnreachableCode) result += '    "allowUnreachableCode": true,\n';
+  if (preference.allowUnusedLabels) result += '    "allowUnusedLabels": false,\n';
+  if (preference.allowUnreachableCode) result += '    "allowUnreachableCode": false,\n';
   result += '  }\n';
   result += '}\n';
   return result;

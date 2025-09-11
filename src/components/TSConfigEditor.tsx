@@ -10,15 +10,15 @@ const projectTypes = [
 ] as const;
 
 const typeCheckOptions = [
-  { id: 'checkJs', defaultValue: true, label: 'checkJs' },
-  { id: 'noUnusedLocals', defaultValue: false, label: 'noUnusedLocals' },
-  { id: 'noUnusedParameters', defaultValue: false, label: 'noUnusedParameters' },
-  { id: 'exactOptionalPropertyTypes', defaultValue: false, label: 'exactOptionalPropertyTypes' },
-  { id: 'noImplicitReturns', defaultValue: true, label: 'noImplicitReturns' },
-  { id: 'noFallthroughCasesInSwitch', defaultValue: true, label: 'noFallthroughCasesInSwitch' },
-  { id: 'noUncheckedIndexedAccess', defaultValue: true, label: 'noUncheckedIndexedAccess' },
-  { id: 'allowUnusedLabels', defaultValue: true, label: 'allowUnusedLabels' },
-  { id: 'allowUnreachableCode', defaultValue: false, label: 'allowUnreachableCode' },
+  { id: 'checkJs', label: 'checkJs' },
+  { id: 'noUnusedLocals', label: 'noUnusedLocals' },
+  { id: 'noUnusedParameters', label: 'noUnusedParameters' },
+  { id: 'exactOptionalPropertyTypes', label: 'exactOptionalPropertyTypes' },
+  { id: 'noImplicitReturns', label: 'noImplicitReturns' },
+  { id: 'noFallthroughCasesInSwitch', label: 'noFallthroughCasesInSwitch' },
+  { id: 'noUncheckedIndexedAccess', label: 'noUncheckedIndexedAccess' },
+  { id: 'allowUnusedLabels', label: 'allowUnusedLabels' },
+  { id: 'allowUnreachableCode', label: 'allowUnreachableCode' },
 ] as const;
 
 function getPreferenceFromFormData(formData: FormData): TSConfigPreference {
