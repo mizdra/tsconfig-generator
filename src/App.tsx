@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useToast } from './components/Toast.js';
 import { TSConfigEditor } from './components/TSConfigEditor.js';
 import { TSConfigGenerator } from './components/TSConfigGenerator.js';
@@ -7,15 +7,10 @@ import { decodePreferenceFromURL, defaultPreference, encodePreferenceToURL } fro
 import styles from './App.module.css';
 
 export function App() {
-  const [preference, setPreference] = useState<TSConfigPreference>(defaultPreference);
+  const [preference, setPreference] = useState<TSConfigPreference>(
+    () => decodePreferenceFromURL() ?? defaultPreference,
+  );
   const { showInfo, showError } = useToast();
-
-  useEffect(() => {
-    const preferenceFromURL = decodePreferenceFromURL();
-    if (preferenceFromURL) {
-      setPreference(preferenceFromURL);
-    }
-  }, []);
 
   const handleShare = () => {
     const url = encodePreferenceToURL(preference);
