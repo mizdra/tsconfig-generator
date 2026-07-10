@@ -16,15 +16,14 @@
     "lint": "run-s -c gen lint:*",
     "lint:tsc": "tsc",
     "lint:eslint": "eslint .",
-    "lint:prettier": "prettier --cache --check ."
+    "lint:oxfmt": "oxfmt --check"
   },
-  "prettier": "@mizdra/prettier-config-mizdra",
   "devDependencies": {
     "@css-modules-kit/codegen": "^0.2.0",
     "@css-modules-kit/eslint-plugin": "^0.1.0",
     "@eslint/css": "^0.6.0",
     "@mizdra/eslint-config-mizdra": "^6.1.0",
-    "@mizdra/prettier-config-mizdra": "^2.0.0",
+    "@mizdra/oxfmt-config": "^0.2.0",
     "@types/node": "^22.13.14",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
@@ -34,7 +33,7 @@
     "eslint-plugin-react-compiler": "^19.0.0-beta-aeaed83-20250323",
     "lightningcss": "^1.29.3",
     "npm-run-all2": "^7.0.2",
-    "prettier": "^3.5.3",
+    "oxfmt": "^0.58.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.3"
   },

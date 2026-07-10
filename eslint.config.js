@@ -25,4 +25,10 @@ export default defineConfig([
     },
   },
   mizdra.prettierConfig,
+  {
+    rules: {
+      // Import sorting is handled by oxfmt (experimentalSortImports)
+      'simple-import-sort/imports': 'off',
+    },
+  },
 ]);
