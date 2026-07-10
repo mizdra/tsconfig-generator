@@ -15,8 +15,8 @@
     "preview": "vite preview",
     "lint": "run-s -c gen lint:*",
     "lint:tsc": "tsc",
-    "lint:eslint": "eslint .",
-    "lint:oxfmt": "oxfmt --check"
+    "lint:oxfmt": "oxfmt --check",
+    "lint:oxlint": "oxlint"
   },
   "dependencies": {
     "@shikijs/langs": "^3.2.1",
@@ -28,20 +28,18 @@
   },
   "devDependencies": {
     "@css-modules-kit/codegen": "^0.2.0",
-    "@css-modules-kit/eslint-plugin": "^0.1.0",
-    "@eslint/css": "^0.6.0",
-    "@mizdra/eslint-config-mizdra": "^6.1.0",
     "@mizdra/oxfmt-config": "^0.2.0",
+    "@mizdra/oxlint-config": "^0.5.0",
     "@types/node": "^22.13.14",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
     "babel-plugin-react-compiler": "^19.0.0-beta-aeaed83-20250323",
-    "eslint": "^9.23.0",
-    "eslint-plugin-react-compiler": "^19.0.0-beta-aeaed83-20250323",
     "lightningcss": "^1.29.3",
     "npm-run-all2": "^7.0.2",
     "oxfmt": "^0.58.0",
+    "oxlint": "^1.73.0",
+    "oxlint-tsgolint": "^0.24.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.3"
   },
