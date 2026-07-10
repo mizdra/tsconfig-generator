@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import styles from './App.module.css';
 import { useToast } from './components/Toast.js';
 import { TSConfigEditor } from './components/TSConfigEditor.js';
 import { TSConfigGenerator } from './components/TSConfigGenerator.js';
 import type { TSConfigPreference } from './preference.js';
 import { decodePreferenceFromURL, defaultPreference, encodePreferenceToURL } from './preference.js';
+import styles from './App.module.css';
 
 export function App() {
   const [preference, setPreference] = useState<TSConfigPreference>(defaultPreference);

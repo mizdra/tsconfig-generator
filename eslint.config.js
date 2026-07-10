@@ -1,8 +1,8 @@
 import cssModulesKit from '@css-modules-kit/eslint-plugin';
 import css from '@eslint/css';
 import mizdra from '@mizdra/eslint-config-mizdra';
-import { defineConfig, globalIgnores } from 'eslint/config';
 import reactCompiler from 'eslint-plugin-react-compiler';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
   globalIgnores(['**/dist', 'src/vite-env.d.ts', 'generated']),

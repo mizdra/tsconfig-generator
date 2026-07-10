@@ -33,10 +33,12 @@ export function CodeBlock({ code }: Props) {
 
   return (
     <div className={styles.container}>
-      {renderedHtml ?
+      {renderedHtml ? (
         // eslint-disable-next-line @typescript-eslint/naming-convention
         <div className={styles.codeBlock} dangerouslySetInnerHTML={{ __html: renderedHtml }} />
-      : 'Loading...'}
+      ) : (
+        'Loading...'
+      )}
     </div>
   );
 }

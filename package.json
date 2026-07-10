@@ -1,12 +1,12 @@
 {
   "name": "tsconfig-generator",
-  "description": "",
   "version": "0.0.0",
-  "type": "module",
-  "repository": "https://github.com/mizdra/tsconfig-generator.git",
-  "author": "mizdra <pp.mizdra@gmail.com>",
-  "license": "MIT",
   "private": true,
+  "description": "",
+  "license": "MIT",
+  "author": "mizdra <pp.mizdra@gmail.com>",
+  "repository": "https://github.com/mizdra/tsconfig-generator.git",
+  "type": "module",
   "scripts": {
     "prebuild": "pnpm run gen",
     "build": "vite build",
@@ -17,6 +17,14 @@
     "lint:tsc": "tsc",
     "lint:eslint": "eslint .",
     "lint:oxfmt": "oxfmt --check"
+  },
+  "dependencies": {
+    "@shikijs/langs": "^3.2.1",
+    "@shikijs/themes": "^3.2.1",
+    "clsx": "^2.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "shiki": "^3.2.1"
   },
   "devDependencies": {
     "@css-modules-kit/codegen": "^0.2.0",
@@ -38,23 +46,15 @@
     "vite": "^6.2.3"
   },
   "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": ">=26",
-      "onFail": "error"
-    },
     "packageManager": {
       "name": "pnpm",
       "version": ">=11",
       "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": ">=26",
+      "onFail": "error"
     }
-  },
-  "dependencies": {
-    "@shikijs/langs": "^3.2.1",
-    "@shikijs/themes": "^3.2.1",
-    "clsx": "^2.1.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "shiki": "^3.2.1"
   }
 }
