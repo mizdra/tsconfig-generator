@@ -25,6 +25,9 @@
     "allowUnreachableCode": false
   },
   "cmkOptions": {
-    "enabled": true
+    "enabled": true,
+    "dashedIdents": true,
+    "animation": true,
+    "container": true
   }
 }
