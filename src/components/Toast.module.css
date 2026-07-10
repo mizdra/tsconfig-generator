@@ -11,11 +11,11 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 
   &.info {
-    background-color: var(--color-info);
+    background-color: var(--color-info from global);
     color: white;
   }
   &.error {
-    background-color: var(--color-error);
+    background-color: var(--color-error from global);
     color: white;
   }
 }

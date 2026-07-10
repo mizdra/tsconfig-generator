@@ -14,6 +14,6 @@ export default defineConfig({
       },
     }),
   ],
-  css: { lightningcss: { cssModules: { dashedIdents: true } } },
+  css: { transformer: 'lightningcss', lightningcss: { cssModules: { dashedIdents: true } } },
   build: { outDir: 'dist' },
 });
