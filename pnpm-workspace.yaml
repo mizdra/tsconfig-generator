@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  - '@css-modules-kit/codegen@1.4.0'
+  - '@css-modules-kit/core@1.4.0'
