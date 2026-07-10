@@ -7,18 +7,18 @@ An opinionated tsconfig.json generator for mizdra's personal use (React + Vite S
 ## Commands
 
 ```bash
-npm run build
-npm run dev # Start the dev server
-npm run gen # Code generation (CSS Modules type definitions)
-npm run test
-npm run test -- [<file...>]
-npm run lint
-npm run lint:tsc
-npm run lint:oxfmt -- [<file...>]
-npm run lint:oxlint -- [<file...>]
-npm run lint-fix
-npm run lint-fix:oxfmt -- [<file...>]
-npm run lint-fix:oxlint -- [<file...>]
+pnpm run build
+pnpm run dev # Start the dev server
+pnpm run gen # Code generation (CSS Modules type definitions)
+pnpm run test
+pnpm run test [<file...>]
+pnpm run lint
+pnpm run lint:tsc
+pnpm run lint:oxfmt [<file...>]
+pnpm run lint:oxlint [<file...>]
+pnpm run lint-fix
+pnpm run lint-fix:oxfmt [<file...>]
+pnpm run lint-fix:oxlint [<file...>]
 ```
 
 There are no tests. CI (`.github/workflows/ci.yml`) only runs lint and build.

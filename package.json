@@ -8,7 +8,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "prebuild": "npm run gen",
+    "prebuild": "pnpm run gen",
     "build": "vite build",
     "dev": "vite dev",
     "gen": "cmk",
@@ -42,6 +42,11 @@
     "runtime": {
       "name": "node",
       "version": ">=26",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=11",
       "onFail": "error"
     }
   },
