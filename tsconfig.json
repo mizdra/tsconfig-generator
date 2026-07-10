@@ -23,5 +23,8 @@
     "noUncheckedIndexedAccess": true,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false
+  },
+  "cmkOptions": {
+    "enabled": true
   }
 }
