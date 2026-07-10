@@ -26,7 +26,6 @@ export function CodeBlock({ code }: Props) {
         setRenderedHtml(html);
       })
       .catch((err) => {
-        // eslint-disable-next-line no-console
         console.error('Error generating HTML:', err);
       });
   }, [code]);
@@ -34,7 +33,6 @@ export function CodeBlock({ code }: Props) {
   return (
     <div className={styles.container}>
       {renderedHtml ? (
-        // eslint-disable-next-line @typescript-eslint/naming-convention
         <div className={styles.codeBlock} dangerouslySetInnerHTML={{ __html: renderedHtml }} />
       ) : (
         'Loading...'
