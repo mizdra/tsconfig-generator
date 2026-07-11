@@ -9,7 +9,7 @@ interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 export function Button({ className, type = 'button', color = 'primary', ...props }: Props) {
   return (
     <button
-      className={clsx(styles.button, color === 'primary' ? styles.primary : styles.danger, className)}
+      className={clsx(styles.button, color === 'danger' && styles.danger, className)}
       // eslint-disable-next-line react/button-has-type
       type={type}
       {...props}

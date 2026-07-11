@@ -1,11 +1,5 @@
-/* eslint-disable css/use-baseline */
-
 .button {
   border-radius: 4px;
-  &.primary {
-    /* background-color: var(--color-brand from global);
-    color: white; */
-  }
   &.danger {
     background-color: var(--color-error from global);
     color: white;
