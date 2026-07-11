@@ -1,6 +1,6 @@
 import { Button } from './Button.js';
-import styles from './CopyButton.module.css';
 import { useToast } from './Toast.js';
+import styles from './CopyButton.module.css';
 
 export function CopyButton({ content }: { content: string }) {
   const { showInfo, showError } = useToast();

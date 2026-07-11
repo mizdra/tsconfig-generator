@@ -44,11 +44,11 @@ interface Props {
 
 export function TSConfigEditor({ preference, onEdit, onShare }: Props) {
   const { showInfo } = useToast();
-  const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
+  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formData = new FormData(e.currentTarget.form!);
     onEdit(getPreferenceFromFormData(formData));
   };
-  const handleReset = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleReset = (e: React.SyntheticEvent<HTMLFormElement>) => {
     showInfo('Reset to default');
     const form = e.currentTarget;
     requestAnimationFrame(() => {
