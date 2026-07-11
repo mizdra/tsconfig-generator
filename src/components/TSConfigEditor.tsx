@@ -84,7 +84,7 @@ export function TSConfigEditor({ preference, onEdit, onShare }: Props) {
                 <li>Use a bundler</li>
                 <li>Transpile with a bundler</li>
                 <li>Run the built code on browsers</li>
-                <li>Write components with JSX</li>
+                <li>Write components with React</li>
               </ul>
             )}
             {preference.projectType === 'backend-for-webapp' && projectType.value === 'backend-for-webapp' && (
