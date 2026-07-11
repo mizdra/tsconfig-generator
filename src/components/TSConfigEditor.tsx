@@ -9,14 +9,18 @@ const projectTypes = [
   { value: 'npm-package', label: 'npm package' },
 ] as const;
 
-const typeCheckOptions = [
+const stricterTypecheckingOptions = [
+  { id: 'noUncheckedIndexedAccess', label: 'noUncheckedIndexedAccess' },
+  { id: 'exactOptionalPropertyTypes', label: 'exactOptionalPropertyTypes' },
   { id: 'checkJs', label: 'checkJs' },
+] as const;
+
+const styleOptions = [
+  { id: 'noImplicitReturns', label: 'noImplicitReturns' },
+  { id: 'noImplicitOverride', label: 'noImplicitOverride' },
   { id: 'noUnusedLocals', label: 'noUnusedLocals' },
   { id: 'noUnusedParameters', label: 'noUnusedParameters' },
-  { id: 'exactOptionalPropertyTypes', label: 'exactOptionalPropertyTypes' },
-  { id: 'noImplicitReturns', label: 'noImplicitReturns' },
   { id: 'noFallthroughCasesInSwitch', label: 'noFallthroughCasesInSwitch' },
-  { id: 'noUncheckedIndexedAccess', label: 'noUncheckedIndexedAccess' },
   { id: 'allowUnusedLabels', label: 'allowUnusedLabels' },
   { id: 'allowUnreachableCode', label: 'allowUnreachableCode' },
 ] as const;
@@ -25,14 +29,15 @@ function getPreferenceFromFormData(formData: FormData): TSConfigPreference {
   return {
     projectType: formData.get('projectType') as TSConfigPreference['projectType'],
     noUncheckedIndexedAccess: formData.has('noUncheckedIndexedAccess'),
-    noImplicitReturns: formData.has('noImplicitReturns'),
-    noFallthroughCasesInSwitch: formData.has('noFallthroughCasesInSwitch'),
-    allowUnusedLabels: formData.has('allowUnusedLabels'),
+    exactOptionalPropertyTypes: formData.has('exactOptionalPropertyTypes'),
     checkJs: formData.has('checkJs'),
-    allowUnreachableCode: formData.has('allowUnreachableCode'),
+    noImplicitReturns: formData.has('noImplicitReturns'),
+    noImplicitOverride: formData.has('noImplicitOverride'),
     noUnusedLocals: formData.has('noUnusedLocals'),
     noUnusedParameters: formData.has('noUnusedParameters'),
-    exactOptionalPropertyTypes: formData.has('exactOptionalPropertyTypes'),
+    noFallthroughCasesInSwitch: formData.has('noFallthroughCasesInSwitch'),
+    allowUnusedLabels: formData.has('allowUnusedLabels'),
+    allowUnreachableCode: formData.has('allowUnreachableCode'),
   };
 }
 
@@ -60,7 +65,7 @@ export function TSConfigEditor({ preference, onEdit, onShare }: Props) {
   return (
     <form onReset={handleReset}>
       <fieldset className={styles.fieldset}>
-        <legend>Type of project structure</legend>
+        <legend>Project Type</legend>
         {projectTypes.map((projectType) => (
           <div key={projectType.value}>
             <label>
@@ -79,7 +84,7 @@ export function TSConfigEditor({ preference, onEdit, onShare }: Props) {
                 <li>Use a bundler</li>
                 <li>Transpile with a bundler</li>
                 <li>Run the built code on browsers</li>
-                <li>Write components with JSX</li>
+                <li>Write components with React</li>
               </ul>
             )}
             {preference.projectType === 'backend-for-webapp' && projectType.value === 'backend-for-webapp' && (
@@ -109,8 +114,17 @@ export function TSConfigEditor({ preference, onEdit, onShare }: Props) {
         ))}
       </fieldset>
       <fieldset className={styles.fieldset}>
-        <legend>Type check options</legend>
-        {typeCheckOptions.map((option) => (
+        <legend>Stricter Typechecking Options</legend>
+        {stricterTypecheckingOptions.map((option) => (
+          <label key={option.id}>
+            <input type="checkbox" name={option.id} checked={preference[option.id]} onChange={handleInput} />
+            <code>{option.label}</code>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset className={styles.fieldset}>
+        <legend>Style Options</legend>
+        {styleOptions.map((option) => (
           <label key={option.id}>
             <input type="checkbox" name={option.id} checked={preference[option.id]} onChange={handleInput} />
             <code>{option.label}</code>
