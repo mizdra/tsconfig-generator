@@ -23,7 +23,10 @@ export function App() {
   return (
     <div>
       <header className={styles.header}>
-        <div className={styles.title}>tsconfig.json generator for @mizdra</div>
+        <div>
+          <div className={styles.title}>tsconfig.json generator for @mizdra</div>
+          <div className={styles.subtitle}>Requires TypeScript 6.0.0+</div>
+        </div>
         <div>
           <a href="https://github.com/mizdra/tsconfig-generator" target="_blank" rel="noopener">
             GitHub

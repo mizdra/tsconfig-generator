@@ -81,21 +81,22 @@ export function generateTSConfig(preference: TSConfigPreference): string {
   result += '{\n';
   result += '  "compilerOptions": {\n';
   result += '    /* Basic */\n';
-  result += '    "esModuleInterop": true,\n';
-  result += '    "forceConsistentCasingInFileNames": true,\n';
-  result += '    "strict": true,\n';
-  result += '    "skipLibCheck": true,\n';
   result += '    "verbatimModuleSyntax": true,\n';
+  result += '    "moduleDetection": "force",\n';
+  result += '    "skipLibCheck": true,\n';
+  // result += '    "esModuleInterop": true,\n'; // auto-set
+  // result += '    "forceConsistentCasingInFileNames": true,\n'; // auto-set
+  // result += '    "strict": true,\n'; // auto-set
   result += '\n';
   result += '    /* Projects */\n';
   switch (preference.projectType) {
     case 'frontend-for-webapp':
-      result += '    "target": "ESNext",\n';
       result += '    "module": "Preserve",\n';
       // result += '    "moduleResolution": "bundler",\n'; // auto-set
+      result += '    "target": "ESNext",\n';
       result += '    "noEmit": true,\n';
-      result += '    "lib": ["ESNext", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],\n';
-      result += '    "jsx": "preserve",\n';
+      result += '    "lib": ["ESNext", "DOM"],\n';
+      result += '    "jsx": "react-jsx",\n';
       break;
     case 'backend-for-webapp':
       result += '    "target": "ESNext",\n';
@@ -106,7 +107,7 @@ export function generateTSConfig(preference: TSConfigPreference): string {
       result += '    "erasableSyntaxOnly": true,\n';
       break;
     case 'npm-package':
-      result += '    "target": "ES2021",\n';
+      result += '    "target": "ES2023",\n';
       result += '    "module": "NodeNext",\n';
       // result += '    "moduleResolution": "nodenext",\n'; // auto-set
       result += '    "declaration": true,\n';
