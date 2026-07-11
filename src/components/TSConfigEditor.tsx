@@ -17,6 +17,7 @@ const stricterTypecheckingOptions = [
 
 const styleOptions = [
   { id: 'noImplicitReturns', label: 'noImplicitReturns' },
+  { id: 'noImplicitOverride', label: 'noImplicitOverride' },
   { id: 'noUnusedLocals', label: 'noUnusedLocals' },
   { id: 'noUnusedParameters', label: 'noUnusedParameters' },
   { id: 'noFallthroughCasesInSwitch', label: 'noFallthroughCasesInSwitch' },
@@ -31,6 +32,7 @@ function getPreferenceFromFormData(formData: FormData): TSConfigPreference {
     exactOptionalPropertyTypes: formData.has('exactOptionalPropertyTypes'),
     checkJs: formData.has('checkJs'),
     noImplicitReturns: formData.has('noImplicitReturns'),
+    noImplicitOverride: formData.has('noImplicitOverride'),
     noUnusedLocals: formData.has('noUnusedLocals'),
     noUnusedParameters: formData.has('noUnusedParameters'),
     noFallthroughCasesInSwitch: formData.has('noFallthroughCasesInSwitch'),

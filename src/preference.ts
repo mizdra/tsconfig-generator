@@ -4,6 +4,7 @@ export interface TSConfigPreference {
   exactOptionalPropertyTypes: boolean;
   checkJs: boolean;
   noImplicitReturns: boolean;
+  noImplicitOverride: boolean;
   noUnusedLocals: boolean;
   noUnusedParameters: boolean;
   noFallthroughCasesInSwitch: boolean;
@@ -17,6 +18,7 @@ export const defaultPreference: TSConfigPreference = {
   exactOptionalPropertyTypes: false,
   checkJs: true,
   noImplicitReturns: true,
+  noImplicitOverride: true,
   noUnusedLocals: false,
   noUnusedParameters: false,
   noFallthroughCasesInSwitch: true,
@@ -29,6 +31,7 @@ const typeCheckOptions = [
   'exactOptionalPropertyTypes',
   'checkJs',
   'noImplicitReturns',
+  'noImplicitOverride',
   'noUnusedLocals',
   'noUnusedParameters',
   'noFallthroughCasesInSwitch',
@@ -119,6 +122,7 @@ export function generateTSConfig(preference: TSConfigPreference): string {
   result += '\n';
   result += '    /* Style Options */\n';
   if (preference.noImplicitReturns) result += '    "noImplicitReturns": true,\n';
+  if (preference.noImplicitOverride) result += '    "noImplicitOverride": true,\n';
   if (preference.noUnusedLocals) result += '    "noUnusedLocals": true,\n';
   if (preference.noUnusedParameters) result += '    "noUnusedParameters": true,\n';
   if (preference.noFallthroughCasesInSwitch) result += '    "noFallthroughCasesInSwitch": true,\n';
