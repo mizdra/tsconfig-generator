@@ -7,7 +7,6 @@
   justify-content: space-between;
   align-items: center;
 
-  /* eslint-disable-next-line css/use-baseline */
   & .title {
     font-size: 1.5rem;
   }
@@ -26,14 +25,12 @@
   gap: 10px;
   font-size: 1.1rem;
 
-  /* eslint-disable-next-line css/use-baseline */
   & > * {
     flex: 1;
     min-width: 0;
   }
 
   @media (width <= 750px) {
-    /* eslint-disable-next-line css/no-invalid-at-rules */
     flex-direction: column;
   }
 }

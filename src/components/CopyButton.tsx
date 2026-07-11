@@ -1,6 +1,5 @@
 import { Button } from './Button.js';
 import { useToast } from './Toast.js';
-import styles from './CopyButton.module.css';
 
 export function CopyButton({ content }: { content: string }) {
   const { showInfo, showError } = useToast();
@@ -11,9 +10,5 @@ export function CopyButton({ content }: { content: string }) {
       .catch((err) => showError(`Failed to copy: ${err}`));
   };
 
-  return (
-    <Button className={styles.button} onClick={handleCopy}>
-      Copy
-    </Button>
-  );
+  return <Button onClick={handleCopy}>Copy</Button>;
 }
