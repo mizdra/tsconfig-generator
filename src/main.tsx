@@ -1,4 +1,4 @@
-// @ts-expect-error -- global stylesheets have no type declarations
+// @ts-ignore -- global stylesheets have no type declarations
 import './global.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
