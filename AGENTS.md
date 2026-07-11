@@ -7,21 +7,22 @@ An opinionated tsconfig.json generator for mizdra's personal use (React + Vite S
 ## Commands
 
 ```bash
-pnpm run build
-pnpm run dev # Start the dev server
-pnpm run gen # Code generation (CSS Modules type definitions)
-pnpm run test
-pnpm run test [<file...>]
-pnpm run lint
-pnpm run lint:tsc
-pnpm run lint:oxfmt [<file...>]
-pnpm run lint:oxlint [<file...>]
-pnpm run lint-fix
-pnpm run lint-fix:oxfmt [<file...>]
-pnpm run lint-fix:oxlint [<file...>]
+vp run build
+vp run dev # Start the dev server
+vp run gen # Code generation (CSS Modules type definitions)
+vp run check # Format, lint, and type-check (runs gen first)
+vp run check --fix
+vp test
+vp test [<file...>]
+vp lint [<file...>]
+vp lint [<file...>] --fix
+vp fmt [<file...>] --check
+vp fmt [<file...>] --write
 ```
 
-There are no tests. CI (`.github/workflows/ci.yml`) only runs lint and build.
+There are no tests. CI (`.github/workflows/ci.yml`) only runs check and build.
+
+This project uses [Vite+](https://viteplus.dev/) (the `vp` CLI), which unifies Vite, Rolldown, Vitest, tsdown, Oxlint, and Oxfmt. Tool settings live in the `fmt`/`lint` blocks of `vite.config.ts`.
 
 ## Architecture
 
