@@ -10,7 +10,7 @@ export function Button({ className, type = 'button', color = 'primary', ...props
   return (
     <button
       className={clsx(styles.button, color === 'danger' && styles.danger, className)}
-      // eslint-disable-next-line react/button-has-type
+      // oxlint-disable-next-line react/button-has-type
       type={type}
       {...props}
     />
