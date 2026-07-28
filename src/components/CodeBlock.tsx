@@ -1,42 +1,23 @@
-import jsonc from '@shikijs/langs/jsonc';
-import githubLightHighContrast from '@shikijs/themes/github-light-high-contrast';
-import { useEffect, useState } from 'react';
-import { createHighlighterCore } from 'shiki/core';
-import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
+import { createHighlighter } from '@tanstack/highlight/core';
+import { json } from '@tanstack/highlight/languages/json';
+import { createThemeCss } from '@tanstack/highlight/theme';
+import { githubLightTheme } from '@tanstack/highlight/themes/github-light';
 import styles from './CodeBlock.module.css';
+
+const highlighter = createHighlighter({ languages: [json] });
+const themeCss = createThemeCss({ light: githubLightTheme });
 
 interface Props {
   code: string;
 }
 
 export function CodeBlock({ code }: Props) {
-  const [renderedHtml, setRenderedHtml] = useState<string | null>(null);
-
-  useEffect(() => {
-    createHighlighterCore({
-      themes: [githubLightHighContrast],
-      langs: [jsonc],
-      engine: createOnigurumaEngine(import('shiki/wasm')),
-    })
-      .then((highlighter) => {
-        const html = highlighter.codeToHtml(code, {
-          lang: 'jsonc',
-          theme: 'github-light-high-contrast',
-        });
-        setRenderedHtml(html);
-      })
-      .catch((err) => {
-        console.error('Error generating HTML:', err);
-      });
-  }, [code]);
+  const renderedHtml = highlighter.highlightToHtml(code, { lang: 'jsonc' });
 
   return (
     <div className={styles.container}>
-      {renderedHtml ? (
-        <div className={styles.codeBlock} dangerouslySetInnerHTML={{ __html: renderedHtml }} />
-      ) : (
-        'Loading...'
-      )}
+      <style>{themeCss}</style>
+      <div className={styles.codeBlock} dangerouslySetInnerHTML={{ __html: renderedHtml }} />
     </div>
   );
 }

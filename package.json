@@ -16,12 +16,10 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@shikijs/langs": "^4.3.1",
-    "@shikijs/themes": "^4.3.1",
+    "@tanstack/highlight": "^0.0.9",
     "clsx": "^2.1.1",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "shiki": "^4.3.1"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
